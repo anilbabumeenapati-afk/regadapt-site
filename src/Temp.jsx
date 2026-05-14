@@ -1,147 +1,159 @@
-export default function App() {
+import "./App.css";
+
+const institutions = [
+  ["Paris Lending Fintech", "France", "SME credit platform"],
+  ["Lyon Payments EMI", "France", "Payments institution"],
+  ["Bordeaux WealthTech", "France", "Digital wealth platform"],
+  ["Berlin Compliance Fintech", "Germany", "Regulated fintech"],
+  ["Amsterdam Credit Union", "Netherlands", "Member-owned finance"],
+  ["Milan InsurTech MGA", "Italy", "Insurance operations"],
+];
+
+function App() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#f6f9fc] text-[#0a2540]">
-      <section className="relative px-6 pt-8 pb-28">
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#635bff] via-[#00d4ff] to-[#f6f9fc] opacity-20" />
+    <div className="page">
+      <nav className="nav">
+        <div className="brand">
+          <img src="/REGADAPT_logo.png" alt="REGADAPT" />
+        </div>
 
-        <nav className="mx-auto flex max-w-6xl items-center justify-between">
-          <div className="text-2xl font-bold tracking-tight">REGADAPT</div>
-          <a
-            href="mailto:your-email@example.com"
-            className="rounded-full bg-[#0a2540] px-5 py-2 text-sm font-semibold text-white shadow-lg"
-          >
-            Request Pilot
-          </a>
-        </nav>
+        <div className="links">
+          <a href="#product">Product</a>
+          <a href="#validation">Validation</a>
+          <a href="#market">Market</a>
+          <a href="#about">About</a>
+          <a className="demo" href="#demo">Request a Demo</a>
+        </div>
+      </nav>
 
-        <div className="mx-auto mt-24 grid max-w-6xl items-center gap-16 md:grid-cols-2">
-          <div>
-            <p className="mb-4 font-semibold text-[#635bff]">
-              DORA Vendor Compliance Infrastructure
-            </p>
+      <main>
+        <section className="hero" id="product">
+          <div className="heroText">
+            <span className="eyebrow">Evidence intelligence for TPRM operations</span>
 
-            <h1 className="text-5xl font-bold leading-tight tracking-tight md:text-7xl">
-              Structured regulatory data from compliance evidence.
+            <h1>
+              Operational clarity.
+              <br />
+              Regulatory <span>confidence.</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-              REGADAPT helps financial institutions transform unstructured vendor
-              evidence into auditable, machine-readable regulatory data for DORA
-              third-party risk workflows.
+            <p>
+              REGADAPT transforms fragmented vendor evidence into validated,
+              audit-ready regulatory intelligence for third-party risk teams.
             </p>
 
-            <div className="mt-8 flex gap-4">
-              <a
-                href="mailto:your-email@example.com"
-                className="rounded-full bg-[#635bff] px-6 py-3 font-semibold text-white shadow-xl"
-              >
-                Request Pilot
-              </a>
-              <a
-                href="#product"
-                className="rounded-full bg-white px-6 py-3 font-semibold text-[#0a2540] shadow"
-              >
-                See Product
-              </a>
+            <div className="pillRow">
+              <div>Evidence backed</div>
+              <div>DORA aligned</div>
+              <div>Traceable remediation</div>
+              <div>SharePoint native</div>
+            </div>
+
+            <div className="actions">
+              <a href="#demo" className="primary">Request a Demo</a>
+              <a href="#about" className="secondary">About Platform</a>
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white p-4 shadow-2xl">
-            <div className="rounded-2xl bg-[#0a2540] p-5 text-white">
-              <div className="mb-4 text-sm text-slate-300">
-                Vendor Evidence Review
-              </div>
+          <div className="visualStack">
+            <div className="screen large">
+              <div className="screenTop">Result Dashboard <span>Record #76</span></div>
+              <img src="/result_dashboard5.JPG" alt="REGADAPT validation dashboard" />
+            </div>
 
-              {[
-                ["Service Provider", "Cloud Infrastructure Vendor", "Verified"],
-                ["DORA Field", "ICT Third-Party Register", "Mapped"],
-                ["Conflict Status", "2 inconsistent values found", "Review"],
-                ["Export", "Structured regulatory object", "Ready"],
-              ].map(([label, value, status]) => (
-                <div
-                  key={label}
-                  className="mb-3 rounded-xl bg-white/10 p-4 backdrop-blur"
-                >
-                  <div className="text-xs text-slate-300">{label}</div>
-                  <div className="mt-1 font-semibold">{value}</div>
-                  <div className="mt-2 text-xs text-[#00d4ff]">{status}</div>
-                </div>
-              ))}
+            <div className="screen evidence">
+              <div className="screenTop">Evidence</div>
+              <img src="/result_dashboard3.JPG" alt="REGADAPT evidence screen" />
+            </div>
+
+            <div className="screen mapping">
+              <img src="/result_dashboard6.JPG" alt="REGADAPT mapping and downloads" />
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-24">
-        <div className="grid gap-8 md:grid-cols-3">
-          {[
-            {
-              title: "Problem",
-              text: "Vendor compliance evidence is scattered across PDFs, spreadsheets, SharePoint, and email.",
-            },
-            {
-              title: "Solution",
-              text: "REGADAPT converts unstructured evidence into structured, audit-ready regulatory objects.",
-            },
-            {
-              title: "Output",
-              text: "Reviewer-approved data for DORA register workflows, reporting support, and audit preparation.",
-            },
-          ].map((item) => (
-            <div key={item.title} className="rounded-3xl bg-white p-8 shadow-xl">
-              <h3 className="text-xl font-bold">{item.title}</h3>
-              <p className="mt-4 leading-7 text-slate-600">{item.text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section id="product" className="bg-white px-6 py-24">
-        <div className="mx-auto max-w-6xl">
-          <p className="font-semibold text-[#635bff]">How REGADAPT works</p>
-          <h2 className="mt-3 text-4xl font-bold tracking-tight">
-            From documents to structured regulatory data.
-          </h2>
-
-          <div className="mt-12 grid gap-6 md:grid-cols-5">
-            {[
-              "Upload evidence",
-              "Extract fields",
-              "Detect conflicts",
-              "Reviewer approves",
-              "Export structured data",
-            ].map((step, index) => (
-              <div
-                key={step}
-                className="rounded-2xl border border-slate-200 bg-[#f6f9fc] p-6"
-              >
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#635bff] font-bold text-white">
-                  {index + 1}
-                </div>
-                <p className="font-semibold">{step}</p>
-              </div>
+        <section className="carousel">
+          <p>Built for mid-sized regulated financial institutions and fintechs across Europe.</p>
+          <div className="cards">
+            {institutions.map((item) => (
+              <article className="institution" key={item[0]}>
+                <h4>{item[0]}</h4>
+                <span>{item[1]}</span>
+                <small>{item[2]}</small>
+              </article>
             ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-24">
-        <div className="rounded-[2rem] bg-[#0a2540] p-10 text-white shadow-2xl md:p-16">
-          <h2 className="text-4xl font-bold">
-            Seeking financial institutions for DORA-focused pilot validation.
-          </h2>
-          <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
-            REGADAPT is currently validating its vendor register workflow with
-            compliance, vendor risk, and third-party risk professionals.
-          </p>
-          <a
-            href="mailto:your-email@example.com"
-            className="mt-8 inline-block rounded-full bg-white px-6 py-3 font-semibold text-[#0a2540]"
-          >
-            Contact REGADAPT
-          </a>
-        </div>
-      </section>
-    </main>
+        <section className="validationGrid" id="validation">
+          <article className="card practitioner">
+            <h2>Third-Party Risk Practitioner</h2>
+            <p>Operationalize TPRM with confidence.</p>
+
+            <div className="list">
+              <div><b>Single source of truth</b><span>Maintain Master Vendor Lists and ownership in one place.</span></div>
+              <div><b>Control at onboarding</b><span>Standardized intake with built-in review steps.</span></div>
+              <div><b>Traceable audit trail</b><span>Evidence linked to vendor records, contracts, and assessments.</span></div>
+              <div><b>Scaling complexity</b><span>Move beyond spreadsheets and manual SharePoint workflows.</span></div>
+            </div>
+          </article>
+
+          <article className="card specialist">
+            <h2>Specialist: Validating the Market</h2>
+            <p>Testing what matters. Proving what works.</p>
+
+            <div className="list">
+              <div><b>Execution gaps</b><span>Remediation breaks when evidence is scattered.</span></div>
+              <div><b>Manual reconstruction</b><span>Teams repeatedly rebuild regulatory state from documents.</span></div>
+              <div><b>Workflow fragmentation</b><span>Parallel assessments create duplicate effort and inconsistency.</span></div>
+              <div><b>Evidence contradictions</b><span>Weak language and conflicts need reviewer-ready visibility.</span></div>
+            </div>
+
+            <blockquote>
+              “This is the execution gap practitioners repeatedly described.”
+            </blockquote>
+          </article>
+
+          <article className="card about" id="about">
+            <h2>About REGADAPT</h2>
+            <p>
+              REGADAPT helps regulated organizations manage vendor evidence,
+              validation, exception handling, and remediation with audit-ready
+              governance.
+            </p>
+
+            <ul>
+              <li>SharePoint-native operating model</li>
+              <li>Built for mid-sized regulated firms</li>
+              <li>DORA and TPRM workflow alignment</li>
+              <li>Evidence-backed decision records</li>
+            </ul>
+
+            <a href="#about" className="secondary">Learn More About Us</a>
+          </article>
+        </section>
+
+        <section className="proof">
+          <div>
+            <strong>Document-backed</strong>
+            <span>Evidence you can trust</span>
+          </div>
+          <div>
+            <strong>Audit-ready</strong>
+            <span>Traceable and verifiable</span>
+          </div>
+          <div>
+            <strong>DORA aligned</strong>
+            <span>Requirements mapped</span>
+          </div>
+          <div>
+            <strong>Enterprise grade</strong>
+            <span>Secure. Scalable. Reliable.</span>
+          </div>
+        </section>
+      </main>
+    </div>
   );
 }
+
+export default App;
